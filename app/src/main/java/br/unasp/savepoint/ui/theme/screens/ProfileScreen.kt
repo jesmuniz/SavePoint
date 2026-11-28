@@ -48,6 +48,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.foundation.horizontalScroll
 import kotlinx.coroutines.launch
 import androidx.compose.material.icons.filled.Refresh
+import android.content.Intent
 
 
 private val ProfileBackground = Color(0xFF10101C)
@@ -55,7 +56,8 @@ private val ProfileCard = Color(0xFF1B1938)
 private val ProfileMint = Color(0xFF00E6A0)
 private val ProfilePurple = Color(0xFF3020B5)
 private val ProfileMuted = Color(0xFFB8B6CC)
-private val ProfilePink = Color(0xFFFF4081)
+
+private val ProfileRed = Color(0xFFD32F2F)
 private val ProfileGold = Color(0xFFFFC107)
 
 @Composable
@@ -321,8 +323,8 @@ fun ProfileScreen(
                         .background(
                             color = when {
                                 isAuthChecking -> ProfileMuted
-                                isSteamConnected -> Color(0xFFFF9800)
-                                else -> ProfilePink
+                                isSteamConnected -> Color(0xFF00E6A0)
+                                else -> ProfileRed
                             },
                             shape = CircleShape
                         )
@@ -364,14 +366,14 @@ fun ProfileScreen(
                                 modifier = Modifier
                                     .size(8.dp)
                                     .background(
-                                        Color(0xFFFF9800),
+                                        Color(0xFF00E6A0),
                                         CircleShape
                                     )
                             )
 
                             Text(
                                 text = "Conectado à Steam",
-                                color = Color(0xFFFF9800),
+                                color = Color(0xFF00E6A0),
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Bold
                             )
@@ -386,11 +388,37 @@ fun ProfileScreen(
                         )
                     }
                 } else {
-                    Text(
-                        text = "Steam não conectada",
-                        color = ProfilePink,
-                        fontSize = 12.sp
-                    )
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Text(
+                            text = "Steam não conectada",
+                            color = ProfileRed,
+                            fontSize = 12.sp
+                        )
+
+                        Spacer(modifier = Modifier.height(8.dp))
+
+                        Button(
+                            onClick = {
+                                val intent = Intent(
+                                    Intent.ACTION_VIEW,
+                                    Uri.parse(br.unasp.savepoint.data.remote.ApiConfig.STEAM_LOGIN)
+                                )
+                                context.startActivity(intent)
+                            },
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = Color(0xFF00E6A0),
+                                contentColor = Color.White
+                            ),
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Text(
+                                text = "Conectar à Steam",
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                    }
                 }
 
                 Spacer(modifier = Modifier.height(12.dp))
@@ -448,7 +476,7 @@ fun ProfileScreen(
                     ) {
                         Text(
                             text = "Desconectar Steam",
-                            color = ProfilePink,
+                            color = ProfileRed,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold
                         )
@@ -530,7 +558,7 @@ fun ProfileScreen(
                         steamError != null -> {
                             Text(
                                 text = steamError ?: "Erro ao carregar biblioteca.",
-                                color = ProfilePink,
+                                color = ProfileRed,
                                 fontSize = 12.sp
                             )
                         }
@@ -687,7 +715,7 @@ fun ProfileScreen(
                     Icon(
                         imageVector = Icons.Default.Favorite,
                         contentDescription = null,
-                        tint = ProfilePink,
+                        tint = ProfileRed,
                         modifier = Modifier.size(19.dp)
                     )
                 },
@@ -1249,7 +1277,7 @@ private fun ProfileFavoriteRow(
             Icon(
                 imageVector = Icons.Default.Favorite,
                 contentDescription = "Favorito",
-                tint = ProfilePink,
+                tint = ProfileRed,
                 modifier = Modifier
                     .padding(horizontal = 5.dp)
                     .size(19.dp)

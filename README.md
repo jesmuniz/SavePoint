@@ -1,6 +1,6 @@
 # SavePoint
 
-**Organize sua biblioteca. Acompanhe seu progresso. Descubra seu próximo jogo.**
+**Sua biblioteca. Seu progresso. Seu próximo jogo.**
 
 SavePoint é um aplicativo Android desenvolvido em Kotlin com Jetpack Compose. O projeto permite organizar uma biblioteca de jogos, acompanhar o progresso e conectar uma conta Steam para consultar os jogos associados ao perfil.
 

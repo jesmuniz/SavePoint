@@ -2,34 +2,42 @@
 
 **Organize sua biblioteca. Acompanhe seu progresso. Descubra seu próximo jogo.**
 
-SavePoint é um aplicativo Android desenvolvido em Kotlin com Jetpack Compose, criado para ajudar jogadores a organizar seus jogos, acompanhar seu progresso e gerenciar sua biblioteca em um só lugar.
+SavePoint é um aplicativo Android desenvolvido em Kotlin com Jetpack Compose. O projeto permite organizar uma biblioteca de jogos, acompanhar o progresso e conectar uma conta Steam para consultar os jogos associados ao perfil.
+
+O aplicativo utiliza persistência local com Room, preferências com DataStore e comunicação com serviços externos. A autenticação Steam é intermediada por uma API própria em Spring Boot.
 
 ## Funcionalidades
 
-- **Explorar:** pesquisar jogos e visualizar informações disponíveis por meio de integração com serviços externos.
+- **Explorar:** pesquisar jogos e consultar informações disponíveis por meio de serviços externos.
 - **Biblioteca:** organizar os jogos cadastrados e consultar seus detalhes.
-- **Backlog:** acompanhar os jogos que o usuário deseja jogar.
-- **Perfil:** gerenciar informações do perfil e recursos relacionados à conta Steam.
-- **Integração com Steam:** autenticação e consulta à biblioteca de jogos vinculada à conta.
-- **Capas de jogos:** consulta de imagens por meio da SteamGridDB.
-- **Persistência local:** armazenamento de dados dos jogos utilizando Room.
-- **Preferências do usuário:** armazenamento local de preferências com DataStore.
+- **Backlog:** acompanhar os jogos que o usuário pretende jogar.
+- **Perfil:** visualizar informações do perfil e recursos relacionados à conta Steam.
+- **Integração com Steam:** iniciar a autenticação Steam e consultar a biblioteca de jogos da conta conectada.
+- **Capas de jogos:** obter imagens por meio da integração com a SteamGridDB.
+- **Persistência local:** armazenar dados dos jogos com Room.
+- **Preferências e sessão:** utilizar DataStore para armazenar preferências e dados da sessão do usuário.
 
 ## Tecnologias utilizadas
 
-- **Kotlin** — linguagem principal.
-- **Jetpack Compose** — construção das interfaces.
-- **Material Design 3** — componentes e padrões visuais.
-- **Room** — persistência local de dados.
-- **DataStore** — armazenamento de preferências e dados de sessão.
-- **Ktor Client** — comunicação com serviços e APIs.
-- **Kotlin Coroutines** — operações assíncronas.
-- **Coil** — carregamento de imagens.
-- **Gradle** — gerenciamento e configuração do projeto.
+| Tecnologia | Utilização |
+|---|---|
+| Kotlin | Linguagem principal |
+| Jetpack Compose | Construção das interfaces |
+| Material Design 3 | Componentes e padrões visuais |
+| Navigation Compose | Navegação entre telas |
+| ViewModel | Gerenciamento de estado da interface |
+| Room | Persistência local |
+| DataStore Preferences | Preferências e dados da sessão |
+| Ktor Client | Comunicação HTTP com APIs |
+| Kotlin Coroutines | Operações assíncronas |
+| Kotlin Serialization | Serialização de dados |
+| Coil | Carregamento de imagens |
+| Gradle | Automação e gerenciamento do build |
+| KSP | Geração de código para Room |
 
 ## Arquitetura e organização
 
-O projeto organiza suas responsabilidades em camadas, separando interface, gerenciamento de estado e acesso aos dados.
+O aplicativo separa a interface, o gerenciamento de estado e o acesso aos dados. A organização principal do código está distribuída em:
 
 ```text
 app/
@@ -43,9 +51,9 @@ app/
     │   ├── remote/
     │   └── repository/
     ├── ui/
+    │   ├── navigation/
+    │   ├── screens/
     │   └── theme/
-    │       ├── navigation/
-    │       └── screens/
     ├── viewmodel/
     ├── MainActivity.kt
     └── SavePointApplication.kt
@@ -53,43 +61,123 @@ app/
 
 ### Responsabilidades
 
-- **Data:** reúne entidades, DAOs, banco de dados, fontes de dados locais e remotas e repositórios.
+- **Data:** reúne modelos, DAOs, banco de dados, fontes de dados locais e remotas e repositórios.
 - **UI:** contém as telas, os componentes visuais, o tema e a navegação.
-- **ViewModel:** gerencia os dados apresentados pelas telas e intermedeia as operações da interface com os repositórios.
+- **ViewModel:** gerencia o estado apresentado pelas telas e coordena as operações solicitadas pela interface.
+- **Repository:** centraliza o acesso às fontes de dados e abstrai a origem local ou remota das informações.
+
+## Integração com a API SavePoint
+
+O aplicativo se comunica com o backend próprio do SavePoint:
+
+- **Repositório:** [SavePoint-API](https://github.com/jesmuniz/SavePoint-API)
+- **URL base de produção:** `https://savepoint-api-tif2.onrender.com/`
+
+A API foi desenvolvida com Java e Spring Boot. Ela intermedeia o processo de autenticação com a Steam, emite tokens JWT e disponibiliza a consulta à biblioteca de jogos do usuário autenticado.
+
+### Fluxo de autenticação Steam
+
+1. O aplicativo inicia o processo de login abrindo o endpoint `GET /api/steam/auth/login` no backend.
+2. O backend conduz a autenticação OpenID com a Steam e valida a resposta recebida.
+3. Após a autenticação, o backend gera um código temporário de uso único e redireciona o usuário para o aplicativo por meio do deep link `br.unasp.savepoint://auth/callback`.
+4. O aplicativo recebe o código de autenticação e envia esse código ao endpoint `POST /api/auth/exchange`.
+5. O backend valida e consome o código temporário e retorna um token de acesso JWT, o identificador interno do usuário e o Steam ID.
+6. O aplicativo armazena os dados da sessão localmente. O token é criptografado antes de ser persistido pelo componente de armazenamento da sessão.
+7. Nas chamadas protegidas, o aplicativo utiliza o token de acesso no formato Bearer.
+
+O token JWT possui validade definida pelo backend. Quando a sessão é encerrada no aplicativo, os dados locais da sessão são removidos.
+
+### Endpoints utilizados pelo aplicativo
+
+| Método | Endpoint | Finalidade |
+|---|---|---|
+| `GET` | `/api/steam/auth/login` | Iniciar autenticação Steam |
+| `POST` | `/api/auth/exchange` | Trocar o código temporário por token JWT |
+| `GET` | `/api/steam/games` | Consultar a biblioteca Steam do usuário autenticado |
+
+A consulta à biblioteca exige autenticação. A API também disponibiliza `GET /` e `GET /api/health` para verificação de disponibilidade.
 
 ## Requisitos
 
-- Android Studio compatível com a configuração do projeto.
-- JDK 25 para a toolchain Gradle configurada no repositório.
+- Android Studio compatível com a configuração Gradle do projeto.
+- JDK 25, conforme o ambiente utilizado para a configuração atual do projeto.
 - Android SDK 37.
 - Dispositivo ou emulador Android com API 26 ou superior.
-- Conexão com a internet para os recursos que utilizam serviços externos.
+- Conexão com a internet para autenticação e recursos que dependem de serviços externos.
 
-## Como executar
+## Configuração e execução
 
-1. Clone este repositório:
+1. Clone o repositório:
 
    ```bash
    git clone https://github.com/jesmuniz/SavePoint.git
    ```
 
-2. Abra o projeto no Android Studio.
+2. Abra a pasta do projeto no Android Studio.
 
 3. Aguarde a sincronização do Gradle.
 
-4. Configure a chave da SteamGridDB no arquivo `local.properties`, na raiz do projeto:
+4. Na raiz do projeto, configure a chave da SteamGridDB no arquivo `local.properties`:
 
    ```properties
    STEAMGRIDDB_API_KEY=SUA_CHAVE_AQUI
    ```
 
-5. Execute o aplicativo em um dispositivo ou emulador Android.
+5. Sincronize o projeto e execute o aplicativo em um dispositivo ou emulador Android.
 
-> **Importante:** não compartilhe sua chave de API nem envie o arquivo `local.properties` ao GitHub. Alguns recursos também dependem da disponibilidade dos serviços externos utilizados pelo aplicativo.
+### Gerar o APK de debug
 
-## Capturas de tela
+No terminal, na raiz do projeto, execute:
 
-As capturas de tela das principais funcionalidades serão adicionadas nesta seção.
+```bash
+./gradlew assembleDebug
+```
+
+No Windows PowerShell, utilize:
+
+```powershell
+.\gradlew.bat assembleDebug
+```
+
+O APK de debug é gerado em:
+
+```text
+app/build/outputs/apk/debug/app-debug.apk
+```
+
+> **Atenção às credenciais:** não envie `local.properties` nem chaves de API ao GitHub. A chave configurada no aplicativo é incorporada ao BuildConfig durante a compilação e pode ser extraída de um APK; portanto, essa configuração evita expor a chave no repositório, mas não a transforma em um segredo seguro para distribuição pública. Para proteção mais forte, considere intermediar chamadas que exigem credenciais por um backend.
+
+## 📸 Screenshots
+
+### Tela de exploração
+
+![Exploração 1](screenshots/explorar-1.png)
+![Exploração 2](screenshots/explorar-2.png)
+
+### Biblioteca
+
+![Biblioteca 1](screenshots/biblioteca-1.png)
+![Biblioteca 2](screenshots/biblioteca-2.png)
+
+### Backlog
+
+![Backlog 1](screenshots/backlog-1.png)
+![Backlog 2](screenshots/backlog-2.png)
+
+### Detalhes do jogo
+
+![Detalhes do jogo 1](screenshots/detalhes-jogo-1.png)
+![Detalhes do jogo 2](screenshots/detalhes-jogo-2.png)
+
+### Perfil
+
+![Perfil 1](screenshots/perfil-1.png)
+![Perfil 2](screenshots/perfil-2.png)
+
+## Repositórios relacionados
+
+- [SavePoint — Aplicativo Android](https://github.com/jesmuniz/SavePoint)
+- [SavePoint-API — Backend](https://github.com/jesmuniz/SavePoint-API)
 
 ## Contexto acadêmico
 

@@ -89,7 +89,7 @@ O token JWT possui validade definida pelo backend. Quando a sessão é encerrada
 
 ### Configurações de privacidade da Steam
 
-Para que a integração com a Steam consiga recuperar corretamente os jogos e as informações de tempo de jogo, é necessário configurar a privacidade da conta.
+Para que a integração com a Steam consiga sincronizar corretamente os jogos e as informações de tempo de jogo, é necessário configurar a privacidade da conta.
 
 **Atenção:** deixar apenas o perfil público não é suficiente. A opção de privacidade dos jogos também precisa permitir o acesso público às informações.
 
@@ -100,7 +100,7 @@ Acesse:
 Recomenda-se utilizar as seguintes configurações:
 
 - **Privacidade do perfil:** Pública.
-- **Privacidade de jogos:** Pública.
+- **Privacidade de jogos:** Pública. (Opcional)
 - **Não exibir o meu tempo em jogos para outros usuários:** desmarcada.
 
 ![Configurações de privacidade da Steam](screenshots/steam-privacy-settings.png)

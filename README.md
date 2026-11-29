@@ -149,30 +149,72 @@ app/build/outputs/apk/debug/app-debug.apk
 
 ## 📸 Screenshots
 
+As imagens abaixo estão organizadas em pares para facilitar a visualização das principais áreas do aplicativo.
+
 ### Tela de exploração
 
-![Exploração 1](screenshots/explorar-1.png)
-![Exploração 2](screenshots/explorar-2.png)
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="screenshots/explorar-1.png" width="100%" alt="Tela de exploração 1">
+    </td>
+    <td align="center" width="50%">
+      <img src="screenshots/explorar-2.png" width="100%" alt="Tela de exploração 2">
+    </td>
+  </tr>
+</table>
 
 ### Biblioteca
 
-![Biblioteca 1](screenshots/biblioteca-1.png)
-![Biblioteca 2](screenshots/biblioteca-2.png)
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="screenshots/biblioteca-1.png" width="100%" alt="Biblioteca 1">
+    </td>
+    <td align="center" width="50%">
+      <img src="screenshots/biblioteca-2.png" width="100%" alt="Biblioteca 2">
+    </td>
+  </tr>
+</table>
 
 ### Backlog
 
-![Backlog 1](screenshots/backlog-1.png)
-![Backlog 2](screenshots/backlog-2.png)
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="screenshots/backlog-1.png" width="100%" alt="Backlog 1">
+    </td>
+    <td align="center" width="50%">
+      <img src="screenshots/backlog-2.png" width="100%" alt="Backlog 2">
+    </td>
+  </tr>
+</table>
 
 ### Detalhes do jogo
 
-![Detalhes do jogo 1](screenshots/detalhes-jogo-1.png)
-![Detalhes do jogo 2](screenshots/detalhes-jogo-2.png)
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="screenshots/detalhes-jogo-1.png" width="100%" alt="Detalhes do jogo 1">
+    </td>
+    <td align="center" width="50%">
+      <img src="screenshots/detalhes-jogo-2.png" width="100%" alt="Detalhes do jogo 2">
+    </td>
+  </tr>
+</table>
 
 ### Perfil
 
-![Perfil 1](screenshots/perfil-1.png)
-![Perfil 2](screenshots/perfil-2.png)
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="screenshots/perfil-1.png" width="100%" alt="Perfil 1">
+    </td>
+    <td align="center" width="50%">
+      <img src="screenshots/perfil-2.png" width="100%" alt="Perfil 2">
+    </td>
+  </tr>
+</table>
 
 ## Repositórios relacionados
 

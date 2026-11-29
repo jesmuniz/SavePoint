@@ -87,6 +87,30 @@ A API foi desenvolvida com Java e Spring Boot. Ela intermedeia o processo de aut
 
 O token JWT possui validade definida pelo backend. Quando a sessão é encerrada no aplicativo, os dados locais da sessão são removidos.
 
+### Configurações de privacidade da Steam
+
+Para que a integração com a Steam consiga recuperar corretamente os jogos e as informações de tempo de jogo, é necessário configurar a privacidade da conta.
+
+**Atenção:** deixar apenas o perfil público não é suficiente. A opção de privacidade dos jogos também precisa permitir o acesso público às informações.
+
+Acesse:
+
+**Perfil Steam → Editar perfil → Configurações de privacidade**
+
+Recomenda-se utilizar as seguintes configurações:
+
+- **Privacidade do perfil:** Pública.
+- **Privacidade de jogos:** Pública.
+- **Não exibir o meu tempo em jogos para outros usuários:** desmarcada.
+
+![Configurações de privacidade da Steam](screenshots/steam-privacy-settings.png)
+
+A opção *Privacidade de jogos* controla a visibilidade da lista de jogos, conquistas e tempo de jogo. Quando essas informações estão restritas a amigos ou privadas, o SavePoint pode não conseguir recuperar todos os dados da biblioteca.
+
+A opção de ocultar o tempo de jogo também pode impedir que essa informação seja disponibilizada.
+
+**Importante:** essas configurações são controladas pela própria Steam, não pelo SavePoint. Caso os jogos ou as horas jogadas não apareçam após conectar a conta, verifique as configurações de privacidade e tente atualizar a consulta.
+
 ### Endpoints utilizados pelo aplicativo
 
 | Método | Endpoint | Finalidade |
@@ -224,11 +248,3 @@ As imagens abaixo estão organizadas em pares para facilitar a visualização da
 ## Contexto acadêmico
 
 Projeto desenvolvido como parte das atividades acadêmicas do curso de Ciência da Computação do Centro Universitário Adventista de São Paulo (UNASP).
-
-## Autoria
-
-Desenvolvido por **Jhessy Muniz**.
-
----
-
-**SavePoint — Your games, your journey.**
